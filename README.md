@@ -26,6 +26,10 @@ Click the green **Code** button at the top of this page, then **Download ZIP**.
 2. Add New, then Project, then Import Git Repository, and pick this repository.
 3. Leave every setting as it is and click Deploy. There is nothing to build.
 
+This copy was test-deployed to Vercel with no settings changed on December 28, 2026:
+the pages, the redirects, the "page not found" page and the security settings all
+matched the live site.
+
 After that, any change saved to this repository goes live on its own.
 
 ## What is NOT in here (read this before switching the domain over)
@@ -42,8 +46,9 @@ live website. They are still running in the original Vercel project:
 On a copy hosted from this repository:
 
 - Every page, photo and video works.
-- The "request a call" form cannot send. The site is written to offer the phone and
-  text options when that happens.
+- The "request a call" form cannot send. The customer sees: "Could not send right
+  now. Please call or text (510) 565-0947 and the shop will take care of you."
+  (Tested on this copy on December 28, 2026.)
 - The Shop Floor staff page opens but cannot save.
 
 So keep bay-motors.com pointed at the original project until those three pieces are
