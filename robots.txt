@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /mechanic/
+Disallow: /api/
+
+Sitemap: https://bay-motors.com/sitemap.xml

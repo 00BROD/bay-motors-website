@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bay Shop Floor">
+<meta name="theme-color" content="#111111">
+<title>Bay Motors Shop Floor</title>
+<link rel="manifest" href="/mechanic/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/mechanic/icon-180.png">
+<style>
+  :root { --bg:#111; --card:#1c1c1e; --ink:#f4f4f4; --mute:#9a9a9a; --red:#c8102e; --ok:#2ea043; --warn:#d29922; --line:#2c2c2e; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif; -webkit-text-size-adjust:100%; }
+  body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px 8px; }
+  header h1 { font-size:20px; margin:0; letter-spacing:.02em; }
+  header h1 b { color:var(--red); }
+  #pending { font-size:13px; color:var(--mute); }
+  #pending.has { color:var(--warn); font-weight:600; }
+  .tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; padding:0 16px 12px; }
+  .tabs button { padding:12px 4px; font-size:15px; font-weight:600; border:1px solid var(--line); background:var(--card); color:var(--mute); border-radius:12px; }
+  .tabs button[aria-selected="true"] { background:var(--red); border-color:var(--red); color:#fff; }
+  .view { display:none; padding:0 16px 24px; }
+  .view.active { display:block; }
+  label { display:block; font-size:13px; color:var(--mute); margin:12px 0 4px; text-transform:uppercase; letter-spacing:.06em; }
+  input, select, textarea { width:100%; font-size:17px; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--red); outline-offset:0; }
+  textarea { resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .save { width:100%; margin-top:18px; padding:16px; font-size:18px; font-weight:700; background:var(--red); color:#fff; border:0; border-radius:12px; }
+  .save:disabled { opacity:.5; }
+  .ghost { width:100%; margin-top:10px; padding:13px; font-size:16px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px; }
+  #status { margin:0 16px 12px; padding:12px; border-radius:10px; background:var(--card); font-size:15px; min-height:44px; }
+  #status.ok { border-left:4px solid var(--ok); }
+  #status.warn { border-left:4px solid var(--warn); }
+  #status.bad { border-left:4px solid var(--red); }
+  #gate { padding:24px 16px; }
+  #gate p { color:var(--mute); }
+  .hint { font-size:13px; color:var(--mute); margin-top:4px; }
+  .jobcard { display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left-width:4px; border-radius:12px; padding:12px; margin:0 0 10px; color:var(--ink); font:inherit; }
+  .jobcard h3 { margin:0 0 4px; font-size:17px; letter-spacing:.02em; }
+  .jobcard p { margin:4px 0 0; }
+  .jobcard.needs_human { border-left-color:var(--red); }
+  .jobcard.diagnosing, .jobcard.estimate_needed { border-left-color:var(--warn); }
+  .jobcard.estimate_given, .jobcard.approved { border-left-color:var(--ok); }
+  .jobcard.closed { border-left-color:var(--line); opacity:.62; }
+  .badge { display:inline-block; border-radius:20px; padding:2px 9px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; background:#3a2a10; color:#ffd56b; }
+  .badge.estimate_given, .badge.approved { background:#163c24; color:#a5e9b8; }
+  .badge.closed { background:#303035; color:#ddd; }
+  .group { margin:22px 0 8px; font-size:13px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; }
+  .empty { color:var(--mute); padding:10px 0; }
+  details { margin:8px 16px 32px; color:var(--mute); font-size:14px; }
+  details button { margin-top:8px; padding:8px 12px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>BAY</b> SHOP FLOOR</h1>
+  <span id="pending" aria-live="polite"></span>
+</header>
+
+<section id="gate" hidden>
+  <p>Staff only. Enter the shop key once. It stays on this device.</p>
+  <label for="token">Shop key</label>
+  <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <label for="tech">Your name</label>
+  <input id="tech" autocomplete="off" maxlength="40">
+  <p id="gate-msg" class="hint" role="alert"></p>
+  <button class="save" id="unlock" type="button">Unlock</button>
+</section>
+
+<div id="app" hidden>
+  <div id="status" aria-live="polite">Ready.</div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-view="today">Today</button>
+    <button type="button" role="tab" aria-selected="false" data-view="job">Job</button>
+    <button type="button" role="tab" aria-selected="false" data-view="repair">Repair</button>
+    <button type="button" role="tab" aria-selected="false" data-view="flip">Flip</button>
+  </div>
+
+  <section id="today" class="view active" aria-live="polite">
+    <p class="hint">Cars needing a person come first. Tap a card to update it. Nothing here contacts a customer or a supplier.</p>
+    <div id="today-list"></div>
+  </section>
+
+  <form id="job" class="view" autocomplete="off">
+    <input type="hidden" name="card_id">
+    <label>VIN (17) or stock #</label>
+    <input name="vehicle" autocapitalize="characters" spellcheck="false" maxlength="20" required placeholder="1HGCM82633A004352 or SB-101">
+    <label>Checked in</label>
+    <input name="check_in" type="datetime-local" required>
+    <label>Customer concern</label>
+    <textarea name="concern" rows="2" maxlength="500" required placeholder="What they said is wrong"></textarea>
+    <label>Assigned technician</label>
+    <input name="assigned_tech" maxlength="40" required>
+    <label>Diagnosis</label>
+    <textarea name="diagnosis" rows="3" maxlength="1000" placeholder="What you found"></textarea>
+    <label>Written estimate</label>
+    <select name="estimate_status" required>
+      <option value="needs_human">Needs a person</option>
+      <option value="diagnosing">Diagnosing</option>
+      <option value="estimate_needed">Estimate needed</option>
+      <option value="estimate_given">Estimate given to customer</option>
+      <option value="approved">Approved by customer</option>
+      <option value="declined">Declined by customer</option>
+    </select>
+    <label>Card state</label>
+    <select name="outcome" required>
+      <option value="open">Active on the board</option>
+      <option value="completed">Completed, off the board</option>
+      <option value="declined">Declined, off the board</option>
+    </select>
+    <p class="hint">A card only leaves the board after the estimate was given, approved, or declined.</p>
+    <button class="save" type="submit">Save job card</button>
+    <button class="ghost" id="job-new" type="button">Start a blank card</button>
+  </form>
+
+  <form id="repair" class="view" autocomplete="off">
+    <label>VIN (17) or stock #</label>
+    <input name="id" autocapitalize="characters" spellcheck="false" maxlength="20" required placeholder="1HGCM82633A004352 or SB-101">
+    <label>Job</label>
+    <select name="category" required></select>
+    <label>Date</label>
+    <input name="date" type="date" required>
+    <div class="row">
+      <div><label>Parts $</label><input name="parts" inputmode="decimal" placeholder="0"></div>
+      <div><label>Labor $</label><input name="labor" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label>QBO invoice $</label><input name="qbo_invoice" inputmode="decimal" placeholder="0"></div>
+      <div><label>Counter cash $</label><input name="counter_cash" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <label>Notes</label>
+    <textarea name="notes" rows="2" maxlength="500"></textarea>
+    <button class="save" type="submit">Save repair</button>
+  </form>
+
+  <form id="flip" class="view" autocomplete="off">
+    <label>Stock # or VIN (17)</label>
+    <input name="id" autocapitalize="characters" spellcheck="false" maxlength="20" required placeholder="SB-101">
+    <label>Stage</label>
+    <select name="category" required></select>
+    <label>Date</label>
+    <input name="date" type="date" required>
+    <div class="row">
+      <div><label>Buy $</label><input name="buy" inputmode="decimal" placeholder="0"></div>
+      <div><label>Dealer sale $</label><input name="dealer_sale" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label>Parts $</label><input name="parts" inputmode="decimal" placeholder="0"></div>
+      <div><label>Labor $</label><input name="labor" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <label>Notes</label>
+    <textarea name="notes" rows="2" maxlength="500"></textarea>
+    <button class="save" type="submit">Save flip</button>
+  </form>
+
+  <details>
+    <summary>Unsent and rejected</summary>
+    <pre id="queueView" style="white-space:pre-wrap"></pre>
+    <button id="retry" type="button">Retry now</button>
+    <button id="lock" type="button">Forget key</button>
+  </details>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const ENDPOINT = "/api/mechanic-outcomes/";
+  const CATEGORIES = { repair: ["brakes_full","brake_pads_front","brake_pads_rear","oil_change","battery","alternator","starter","spark_plugs","water_pump","scheduled_maintenance","other"], flip: ["recon","other"] };
+  const MONEY = { repair: ["parts","labor","qbo_invoice","counter_cash"], flip: ["buy","parts","labor","dealer_sale"] };
+  const VIN = /^[A-HJ-NPR-Z0-9]{17}$/;
+  const STOCK = /^[A-Z0-9][A-Z0-9-]{0,19}$/;
+  // Same order the board reads in: whoever is waiting on a person is at the top.
+  const STAGES = ["needs_human", "diagnosing", "estimate_needed", "estimate_given", "approved", "declined"];
+  const CLOSING = ["estimate_given", "approved", "declined"];
+  const STAGE_LABEL = { needs_human: "needs a person", diagnosing: "diagnosing", estimate_needed: "estimate needed",
+                        estimate_given: "estimate given", approved: "approved", declined: "declined" };
+  const K = { token: "bm_ledger_token", tech: "bm_ledger_tech", queue: "bm_ledger_queue", rejected: "bm_ledger_rejected", cards: "bm_shop_floor_cards" };
+  const $ = (s) => document.querySelector(s);
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+                  del(k) { try { localStorage.removeItem(k); } catch {} } };
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+  const label = (s) => s.replace(/_/g, " ");
+  // Concerns and diagnoses are free text typed by staff; never let them become markup.
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let syncing = false;
+
+  const setStatus = (text, cls) => { const el = $("#status"); el.textContent = text; el.className = cls || ""; };
+  const paint = () => {
+    const queue = store.get(K.queue, []), rejected = store.get(K.rejected, []);
+    const p = $("#pending");
+    p.textContent = queue.length ? `${queue.length} unsent` : (navigator.onLine ? "synced" : "offline");
+    p.className = queue.length ? "has" : "";
+    $("#queueView").textContent = [
+      ...queue.map(r => `UNSENT  ${r.kind}  ${r.vin || r.stock}  ${r.date || r.check_in || ""}`),
+      ...rejected.map(r => `REJECTED (${r.error})  ${r.kind}  ${r.vin || r.stock}  ${r.date || r.check_in || ""}`),
+    ].join("\n") || "nothing waiting";
+  };
+
+  const localDate = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const localMinute = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+  const money = (v) => { const t = String(v || "").replace(/[$,\s]/g, ""); if (t === "") return 0; const n = Number(t); return Number.isFinite(n) && n >= 0 && n <= 100000 ? Math.round(n * 100) / 100 : undefined; };
+
+  // ---- the board -----------------------------------------------------------
+  // Cards live on this device so the board survives a dead Wi-Fi bay. Every save
+  // also goes onto the same durable outbound queue as a repair or a flip.
+  const cards = () => store.get(K.cards, []);
+  const boardOrder = (a, b) => (a.outcome === "open" ? 0 : 1) - (b.outcome === "open" ? 0 : 1)
+    || STAGES.indexOf(a.estimate_status) - STAGES.indexOf(b.estimate_status)
+    || String(b.check_in).localeCompare(String(a.check_in));
+
+  const renderBoard = () => {
+    const list = cards().slice().sort(boardOrder);
+    const html = [];
+    let header = null;
+    for (const c of list) {
+      const closed = c.outcome !== "open";
+      const want = closed ? "Off the board" : "Active";
+      if (want !== header) { header = want; html.push(`<p class="group">${header}</p>`); }
+      const stage = closed ? "closed" : c.estimate_status;
+      html.push(
+        `<button type="button" class="jobcard ${stage}" data-card-id="${esc(c.card_id)}">` +
+        `<h3>${esc(c.vin || c.stock)}</h3>` +
+        `<span class="badge ${stage}">${esc(closed ? label(c.outcome) : STAGE_LABEL[c.estimate_status] || label(c.estimate_status))}</span>` +
+        `<p>${esc(c.concern)}</p>` +
+        `<p class="hint">${esc(c.assigned_tech)} · in ${esc(String(c.check_in).replace("T", " "))}</p>` +
+        (c.diagnosis ? `<p class="hint">${esc(c.diagnosis)}</p>` : "") +
+        `</button>`);
+    }
+    $("#today-list").innerHTML = html.join("") || '<p class="empty">No cars on the board yet. Open Job to check one in.</p>';
+  };
+
+  const blankCard = () => {
+    const form = $("#job");
+    form.reset();
+    form.card_id.value = uuid();
+    form.check_in.value = localMinute();
+    form.assigned_tech.value = store.get(K.tech, "");
+  };
+
+  const loadCard = (cardId) => {
+    const card = cards().find(c => c.card_id === cardId);
+    if (!card) return;
+    const form = $("#job");
+    form.card_id.value = card.card_id;
+    form.vehicle.value = card.vin || card.stock;
+    form.check_in.value = card.check_in;
+    form.concern.value = card.concern;
+    form.assigned_tech.value = card.assigned_tech;
+    form.diagnosis.value = card.diagnosis || "";
+    form.estimate_status.value = card.estimate_status;
+    form.outcome.value = card.outcome;
+    showView("job");
+    setStatus(`Editing ${card.vin || card.stock}.`, "");
+  };
+
+  const buildCard = (form) => {
+    const f = new FormData(form);
+    const id = String(f.get("vehicle") || "").trim().toUpperCase();
+    const rec = { client_id: uuid(), card_id: String(f.get("card_id") || "") || uuid(), kind: "shop_job_card",
+      tech: store.get(K.tech, ""), check_in: String(f.get("check_in") || ""),
+      concern: String(f.get("concern") || "").trim().slice(0, 500),
+      assigned_tech: String(f.get("assigned_tech") || "").trim().slice(0, 40),
+      diagnosis: String(f.get("diagnosis") || "").trim().slice(0, 1000),
+      estimate_status: String(f.get("estimate_status") || ""), outcome: String(f.get("outcome") || ""), vin: "", stock: "" };
+    if (VIN.test(id)) rec.vin = id; else if (STOCK.test(id)) rec.stock = id; else return { error: "Enter a 17 character VIN or a stock number." };
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(rec.check_in)) return { error: "Pick the check-in time." };
+    if (!rec.concern) return { error: "Write what the customer said is wrong." };
+    if (!rec.assigned_tech) return { error: "Name the technician on this car." };
+    if (!STAGES.includes(rec.estimate_status)) return { error: "Pick the written estimate status." };
+    if (!["open", "completed", "declined"].includes(rec.outcome)) return { error: "Pick the card state." };
+    if (rec.outcome !== "open" && !CLOSING.includes(rec.estimate_status))
+      return { error: "This car cannot leave the board until the estimate was given, approved, or declined." };
+    return { rec };
+  };
+
+  // ---- the ledger ----------------------------------------------------------
+  const buildRecord = (kind, form) => {
+    const f = new FormData(form);
+    const id = String(f.get("id") || "").trim().toUpperCase();
+    const rec = { client_id: uuid(), kind, tech: store.get(K.tech, ""), date: String(f.get("date") || ""), category: String(f.get("category") || ""), notes: String(f.get("notes") || "").trim().slice(0, 500), vin: "", stock: "" };
+    if (VIN.test(id)) rec.vin = id; else if (STOCK.test(id)) rec.stock = id; else return { error: "Enter a 17 character VIN or a stock number." };
+    if (!CATEGORIES[kind].includes(rec.category)) return { error: "Pick a job." };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)) return { error: "Pick a date." };
+    for (const m of MONEY[kind]) { const n = money(f.get(m)); if (n === undefined) return { error: `Check the ${label(m)} amount.` }; rec[m] = n; }
+    return { rec };
+  };
+
+  // Sends one queued record. Returns "sent" | "dup" | "rejected" | "stop" | "auth".
+  const sendOne = async (rec) => {
+    const token = store.get(K.token, "");
+    if (!token) return "stop";
+    let res;
+    try {
+      res = await fetch(ENDPOINT, { method: "POST", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: JSON.stringify(rec), cache: "no-store" });
+    } catch { return "stop"; }
+    if (res.status === 401) { setStatus("Shop key rejected. Records are kept on this device. Tap Forget key and re-enter.", "bad"); return "auth"; }
+    if (res.status === 400) { let e = "invalid"; try { e = (await res.json()).error || e; } catch {} rec.error = e; return "rejected"; }
+    if (!res.ok) return "stop";
+    let body = null; try { body = await res.json(); } catch { return "stop"; }
+    if (body && body.ok === true && body.stored === true) return body.duplicate ? "dup" : "sent";
+    return "stop";
+  };
+
+  const sync = async () => {
+    if (syncing) return; syncing = true;
+    try {
+      let queue = store.get(K.queue, []);
+      let sent = 0, authFail = false;
+      while (queue.length) {
+        const result = await sendOne(queue[0]);
+        if (result === "auth") { authFail = true; break; }
+        if (result === "stop") break;
+        const done = queue.shift();
+        if (result === "rejected") { const rej = store.get(K.rejected, []); rej.unshift(done); store.set(K.rejected, rej.slice(0, 20)); }
+        else sent += 1;
+        store.set(K.queue, queue);
+      }
+      if (sent) setStatus(`Saved to the ledger: ${sent}.` + (queue.length ? ` Still unsent: ${queue.length}.` : ""), queue.length ? "warn" : "ok");
+      else if (queue.length && !authFail) setStatus(`${queue.length} unsent. Kept on this device, will retry when online.`, "warn");
+    } finally { syncing = false; paint(); }
+  };
+
+  const enqueue = async (rec) => {
+    const queue = store.get(K.queue, []); queue.push(rec); store.set(K.queue, queue);
+    paint(); setStatus("Queued. Sending...", "warn");
+    await sync();
+  };
+
+  const submitLedger = async (kind, form) => {
+    const { rec, error } = buildRecord(kind, form);
+    if (error) { setStatus(error, "bad"); return; }
+    form.reset(); form.date.value = localDate();
+    await enqueue(rec);
+  };
+
+  const submitCard = async (form) => {
+    const { rec, error } = buildCard(form);
+    if (error) { setStatus(error, "bad"); return; }
+    const list = cards().filter(c => c.card_id !== rec.card_id);
+    list.unshift(rec);
+    store.set(K.cards, list.slice(0, 200));
+    renderBoard();
+    blankCard();
+    showView("today");
+    await enqueue(rec);
+  };
+
+  const showView = (name) => {
+    document.querySelectorAll(".tabs [role=tab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === name)));
+    // getAttribute, not .id: a form with <input name="id"> shadows the id property.
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.getAttribute("id") === name));
+  };
+
+  const boot = () => {
+    for (const kind of ["repair", "flip"]) {
+      const form = document.getElementById(kind);
+      form.querySelector("select[name=category]").innerHTML =
+        '<option value="">Pick one</option>' + CATEGORIES[kind].map(c => `<option value="${c}">${label(c)}</option>`).join("");
+      form.date.value = localDate();
+      form.addEventListener("submit", (e) => { e.preventDefault(); submitLedger(kind, form); });
+    }
+    $("#job").addEventListener("submit", (e) => { e.preventDefault(); submitCard(e.currentTarget); });
+    $("#job-new").addEventListener("click", () => { blankCard(); setStatus("New card.", ""); });
+    $("#today-list").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-card-id]");
+      if (card) loadCard(card.dataset.cardId);
+    });
+    document.querySelectorAll(".tabs [role=tab]").forEach(tab => tab.addEventListener("click", () => showView(tab.dataset.view)));
+    $("#retry").addEventListener("click", sync);
+    $("#lock").addEventListener("click", () => { store.del(K.token); location.reload(); });
+    $("#unlock").addEventListener("click", () => {
+      const token = $("#token").value.trim(), tech = $("#tech").value.trim().slice(0, 40);
+      if (token.length < 32 || !tech) { $("#gate-msg").textContent = "Key looks short, or name missing."; return; }
+      store.set(K.token, token); store.set(K.tech, tech); location.reload();
+    });
+    const unlocked = store.get(K.token, "") && store.get(K.tech, "");
+    $("#gate").hidden = Boolean(unlocked); $("#app").hidden = !unlocked;
+    window.addEventListener("online", sync);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/mechanic/sw.js", { scope: "/mechanic/" }).catch(() => {});
+    paint();
+    if (unlocked) { blankCard(); renderBoard(); sync(); }
+  };
+  boot();
+})();
+</script>
+</body>
+</html>

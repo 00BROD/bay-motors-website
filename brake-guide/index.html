@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Published companion to /brake-repair-hayward/. The internal service-page link and sitemap entry make this guide discoverable. -->
+<title>Brake Warning Lights, Grinding &amp; Squealing | Bay Motors</title>
+<meta name="description" content="Brake warning lights, grinding, squealing and a soft pedal: what can wait and when not to drive. Free guide from Bay Motors in Hayward.">
+<link rel="canonical" href="https://bay-motors.com/brake-guide/">
+<meta property="og:title" content="Brake Warning Lights, Grinding &amp; Squealing | Bay Motors Hayward">
+<meta property="og:description" content="Brake warning lights, grinding, squealing and a soft pedal: what can wait and when not to drive.">
+<meta property="og:url" content="https://bay-motors.com/brake-guide/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bay-motors.com/assets/img/brake-rotor-lift-service.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1063">
+<meta property="og:image:alt" content="Bay Motors technician fitting a brake rotor on a lifted vehicle in Hayward">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=e4a4ab04ea">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-800-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-800.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-800-italic.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/editorial.css?v=e4a4ab04ea">
+<script defer src="/assets/site.js?v=e4a4ab04ea"></script>
+<script defer src="/assets/editorial.js?v=e4a4ab04ea"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Brakes: what your car is telling you",
+  "url": "https://bay-motors.com/brake-guide/",
+  "author": { "@id": "https://bay-motors.com/#autorepair", "name": "Bay Motors Auto Repair" },
+  "publisher": { "@id": "https://bay-motors.com/#autorepair", "name": "Bay Motors Auto Repair" },
+  "image": "https://bay-motors.com/assets/img/brake-rotor-lift-service.jpg",
+  "description": "What squealing, grinding, a pulsing pedal and brake warning lights actually mean, how much time you have, and how to tell whether your car even has rear discs."
+}
+</script>
+<style>
+/* Page scoped. The concept: this reads like an instrument cluster, because the
+   subject IS reading what your car is telling you. Dark surface, status chips.
+
+   ONE RULE ABOVE ALL: the "normal, do nothing" rows carry exactly the same visual
+   weight as the urgent ones. The moment a guide whispers the good news and shouts
+   the bad, it stops being a guide and becomes an upsell. Equal weight IS the proof
+   of honesty, and it is the whole reason anyone will trust this page. */
+
+.guide-hero { background: var(--ink); border-bottom: 3px solid var(--red); padding: 44px 0 38px; }
+.guide-hero h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.12; letter-spacing: -0.01em; }
+.guide-hero .kicker {
+  color: var(--red-link); font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; font-size: 0.74rem; margin-bottom: 12px;
+}
+.guide-hero .lede { color: var(--ink-soft); font-size: 1.06rem; max-width: 42ch; margin-top: 14px; }
+/* The punchline earns its own line. It was wrapping by accident, which wasted it. */
+.guide-hero .lede .tag { display: block; color: var(--text); font-weight: 700; margin-top: 4px; }
+.guide-hero .give {
+  display: inline-block; margin-top: 20px; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--text);
+  font-size: 0.9rem; font-weight: 600;
+}
+.guide-hero .guide-jump {
+  display: inline-block; margin: 16px 0 0 14px; color: var(--text); font-weight: 700;
+}
+
+.section { padding: 40px 0; }
+.section h2 { font-size: 1.35rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+.section .sub { color: var(--ink-soft); margin-bottom: 22px; max-width: 60ch; }
+
+/* The three signals. Same size, same weight, same prominence, on purpose. */
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px;
+  border-radius: 999px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.chip::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.chip-ok   { color: var(--green); border-color: color-mix(in srgb, var(--green) 34%, transparent); background: color-mix(in srgb, var(--green) 9%, transparent); }
+.chip-soon { color: var(--gold); border-color: rgba(251,191,36,0.34); background: rgba(251,191,36,0.09); }
+.chip-stop { color: #fff; background: var(--red); border-color: var(--red); }
+.chip-stop::before { background: #fff; }
+
+/* Desktop: a real table. Mobile: the same rows as cards. */
+.sym { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.sym th {
+  text-align: left; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 700; padding: 0 14px 6px;
+}
+.sym td { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 15px 14px; vertical-align: top; }
+.sym td:first-child { border-left: 1px solid var(--line); border-radius: var(--radius) 0 0 var(--radius); font-weight: 700; }
+.sym td:last-child  { border-right: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; white-space: nowrap; }
+.sym td:nth-child(2) { color: var(--ink-soft); }
+/* A left edge that states the urgency before a single word is read. */
+.sym tr.r-ok   td:first-child { box-shadow: inset 4px 0 0 var(--green); }
+.sym tr.r-soon td:first-child { box-shadow: inset 4px 0 0 var(--gold); }
+.sym tr.r-stop td:first-child { box-shadow: inset 4px 0 0 var(--red); }
+
+.discs { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.discs th, .discs td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 0.94rem; }
+.discs th { color: var(--ink-soft); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.discs td:first-child { font-weight: 700; white-space: nowrap; }
+
+.notes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+.note { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.note h3 { font-size: 1rem; margin-bottom: 7px; }
+.note p { color: var(--ink-soft); font-size: 0.94rem; }
+
+/* The measurement section. The video is the subject, so it is click to play and
+   downloads nothing until someone asks: preload="none" plus a poster that already
+   teaches. Native controls carry the pause obligation, which is also why there is
+   no inline script here. The page CSP has no 'unsafe-inline' for scripts and adding
+   a hash for a play button would be a worse trade than letting the browser do it.
+   The mm list beside it is the text alternative, not decoration: with the video
+   blocked, failed or muted-by-policy, the section still teaches the whole thing. */
+.mm { display: grid; gap: 28px; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: start; }
+.mm-figure { margin: 0; }
+.mm-video {
+  display: block; width: 100%; aspect-ratio: 9 / 16; background: #000;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.mm-figure figcaption { color: var(--ink-soft); font-size: 0.85rem; margin-top: 10px; max-width: 34ch; }
+.mm-scale { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.mm-scale li {
+  display: grid; grid-template-columns: 66px 1fr; gap: 14px; align-items: baseline;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px 16px;
+}
+.mm-scale b { font-size: 1.02rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mm-scale span { color: var(--ink-soft); font-size: 0.94rem; }
+/* Same status language as the table above, and the same rule: the two readings that
+   mean do nothing get the identical treatment to the two that do not. */
+.mm-scale li.m-ok   { box-shadow: inset 4px 0 0 var(--green); }
+.mm-scale li.m-soon { box-shadow: inset 4px 0 0 var(--gold); }
+.mm-scale li.m-stop { box-shadow: inset 4px 0 0 var(--red); }
+.mm-scale li.m-ok b   { color: var(--green); }
+.mm-scale li.m-soon b { color: var(--gold); }
+.mm-scale li.m-stop b { color: var(--red); }
+.mm-ask { color: var(--ink-soft); margin-top: 16px; max-width: 56ch; }
+.mm-ask strong { color: var(--text); }
+@media (max-width: 760px) {
+  .mm { grid-template-columns: 1fr; gap: 20px; }
+  .mm-figure { max-width: 270px; margin-inline: auto; }
+  .mm-figure figcaption { max-width: none; }
+}
+
+.offer, .guide-offer { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: var(--radius); padding: 24px; }
+.offer h2 { margin-bottom: 8px; }
+.offer p { color: var(--ink-soft); max-width: 62ch; }
+.offer .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.guide-next { margin-top: 24px; }
+.btn-primary, .btn-ghost {
+  display: inline-block; padding: 12px 20px; border-radius: var(--radius);
+  font-weight: 700; text-decoration: none;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-ghost { border: 1px solid var(--line); color: var(--text); }
+
+@media (max-width: 720px) {
+  .sym thead { position: absolute; left: -9999px; }
+  .sym tr { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+  .sym td { display: block; border: 0; padding: 4px 15px; }
+  .sym td:first-child { padding-top: 15px; border-radius: 0; font-size: 1rem; }
+  .sym td:last-child { padding-bottom: 15px; white-space: normal; }
+  .sym tr.r-ok   { border-left: 4px solid var(--green); }
+  .sym tr.r-soon { border-left: 4px solid var(--gold); }
+  .sym tr.r-stop { border-left: 4px solid var(--red); }
+  .sym tr td:first-child { box-shadow: none; }
+}
+
+/* The counter copy. Ink on paper, no dark surfaces eating toner. */
+@media print {
+  .site-header, .site-footer, .callbar, .offer .row, .skip-link { display: none !important; }
+  body { background: #fff; color: #000; }
+  .guide-hero { background: #fff; border-bottom: 2px solid #000; padding: 0 0 14px; }
+  .guide-hero .kicker, .guide-hero .lede, .sym td:nth-child(2), .note p, .offer p { color: #333; }
+  .sym td, .note, .offer { background: #fff; border-color: #999; }
+  .chip { border: 1px solid #333 !important; color: #000 !important; background: #fff !important; }
+  .chip-stop { background: #000 !important; color: #fff !important; }
+}
+</style>
+<script defer src="/assets/editorial.js?v=e4a4ab04ea"></script>
+</head>
+<body class="ed">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="ed-status"><div class="wrap"><span><i class="ed-dot"></i>Hayward, California</span><a href="tel:+15105650947">Call (510) 565-0947</a></div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">BAY<span> MOTORS</span><small>Auto repair · Hayward</small></a>
+    <nav class="site-nav" id="main-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/brake-guide/" aria-current="page">Free Car Help</a>
+      <a href="/towing/">Need a tow?</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="header-phone" href="tel:+15105650947"><small>Call or text</small>(510) 565-0947</a>
+    <button class="ed-menu" type="button" aria-controls="main-nav" aria-expanded="false"><span class="ed-menu-label">Menu</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="guide-hero">
+  <div class="wrap">
+    <p class="kicker">Free guide &middot; Bay Motors, Hayward</p>
+    <h1>Brakes: what your car is telling you</h1>
+    <p class="lede">Read your own brakes before anyone touches them.<span class="tag">Including ours.</span></p>
+    <span class="give">No charge, no catch, nothing to fill in</span>
+    <a class="guide-jump" href="#symptoms">Find your symptom</a>
+  </div>
+</section>
+
+<section class="section no-aurora" id="symptoms">
+  <div class="wrap">
+    <h2>How urgent is it</h2>
+    <p class="sub">Three signals, and we give them the same weight on this page. Some of these mean stop driving. Several do not, and telling you which is which is the point of the guide.</p>
+    <div class="legend">
+      <span class="chip chip-ok">Normal</span>
+      <span class="chip chip-soon">Book it</span>
+      <span class="chip chip-stop">Stop driving</span>
+    </div>
+
+    <table class="sym">
+      <thead>
+        <tr><th>What you notice</th><th>What it usually means</th><th>How much time</th></tr>
+      </thead>
+      <tbody>
+        <tr class="r-soon"><td>High pitched squeal when you brake</td><td>The wear indicator is doing its job. A small metal tab is touching the disc because the friction material is getting thin.</td><td><span class="chip chip-soon">Book it this week</span></td></tr>
+        <tr class="r-ok"><td>Squeal on the first stops of a damp morning, then gone</td><td>Light surface rust on the discs from sitting overnight. The pads wipe it off in a few stops.</td><td><span class="chip chip-ok">Normal</span></td></tr>
+        <tr class="r-stop"><td>Grinding, scraping, a low metal rumble</td><td>The friction material may be gone and steel may be touching steel. Further driving can damage the discs and reduce braking performance.</td><td><span class="chip chip-stop">Park it and call</span></td></tr>
+        <tr class="r-soon"><td>Pedal pulses or shudders as you slow from speed</td><td>Uneven disc thickness. The disc is fractionally thicker in some spots than others.</td><td><span class="chip chip-soon">Book it this week</span></td></tr>
+        <tr class="r-soon"><td>Steering wheel shakes when you brake, pedal feels fine</td><td>Same root cause, usually the front discs. Can also be a tire or a suspension part, so it gets checked properly.</td><td><span class="chip chip-soon">Book it this week</span></td></tr>
+        <tr class="r-stop"><td>Pedal feels soft, spongy, or travels further than it used to</td><td>Air or moisture in the fluid, or a leak in the hydraulic system. Fluid does not compress. Air does.</td><td><span class="chip chip-stop">Treat as urgent</span></td></tr>
+        <tr class="r-stop"><td>Pedal slowly sinks to the floor while you hold it at a light</td><td>The master cylinder is bypassing internally. Fluid is slipping past a seal instead of holding pressure.</td><td><span class="chip chip-stop">Stop driving</span></td></tr>
+        <tr class="r-stop"><td>You have to pump the pedal to get a firm one</td><td>Air in the lines or a failing hydraulic component. Your brakes are working on borrowed margin.</td><td><span class="chip chip-stop">Stop driving</span></td></tr>
+        <tr class="r-soon"><td>Car pulls to one side when you brake</td><td>One side is clamping and the other is not. A seized caliper, corroded slide pins, or a collapsed hose.</td><td><span class="chip chip-soon">Book it now</span></td></tr>
+        <tr class="r-soon"><td>Pulling, a burning smell, and one wheel hot after a drive</td><td>A brake is dragging and not releasing. That corner is cooking.</td><td><span class="chip chip-soon">Book it now</span></td></tr>
+        <tr class="r-stop"><td>Red brake warning light</td><td>Check the parking brake is fully off first. If it is off and the light stays on, the brake system needs prompt attention.</td><td><span class="chip chip-stop">Park it and call</span></td></tr>
+        <tr class="r-soon"><td>Amber ABS light on its own</td><td>A fault in the anti lock system, often a wheel speed sensor. Your normal brakes still work. You have lost anti lock assistance.</td><td><span class="chip chip-soon">Book it this week</span></td></tr>
+        <tr class="r-stop"><td>Red brake light and amber ABS light together</td><td>Two systems reporting at once. This is treated as a genuine hydraulic and control fault.</td><td><span class="chip chip-stop">Stop driving</span></td></tr>
+      </tbody>
+    </table>
+    <div class="offer guide-offer guide-next guide-symptom-cta">
+      <h2>Found your symptom?</h2>
+      <p>If you landed on a red row, park it and call us. For a yellow row, call or text us with the symptom and your vehicle year, make and model. We will start with what you are noticing, not a guess.</p>
+      <div class="row">
+        <a class="btn-primary" href="tel:+1&#53;105650947">Call (510) 565-0947</a>
+        <a class="btn-ghost" href="sms:+1&#53;105650947?body=Hi%20Bay%20Motors%2C%20I%20read%20your%20brake%20guide.%20My%20car%20is%20a%20%5Byear%2Fmake%2Fmodel%5D%20and%20I%20noticed%20%5Bsymptom%5D.">Text us</a>
+      </div>
+    </div>
+    <figure class="content-photo guide-proof">
+      <img src="/assets/img/brake-rotor-lift-service.jpg" srcset="/assets/img/m/brake-rotor-lift-service.jpg 900w, /assets/img/brake-rotor-lift-service.jpg 1600w" sizes="(max-width: 900px) 100vw, 1200px" alt="Bay Motors technician fitting a brake rotor on a lifted vehicle in Hayward" loading="lazy">
+      <figcaption>A real brake job at Bay Motors. We inspect the car in front of us before recommending work.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="millimeters">
+  <div class="wrap">
+    <h2>What the number on the sheet means</h2>
+    <p class="sub">Every brake inspection ends in a millimeter reading. This is the part nobody shows you.</p>
+    <div class="mm">
+      <figure class="mm-figure">
+        <video class="mm-video" controls loop muted playsinline preload="none"
+               width="720" height="1280"
+               poster="/assets/img/brake-pad-wear-poster.jpg"
+               aria-label="Cutaway animation of a front brake pad wearing from 12 millimeters down to nothing">
+          <source src="/assets/video/brake-pad-wear.mp4" type="video/mp4">
+          Your browser cannot play this video. The readings are listed beside it.
+        </video>
+        <figcaption>A front brake cut in half. Twelve millimeters of pad down to nothing. Eleven seconds, no sound.</figcaption>
+      </figure>
+      <div>
+        <ul class="mm-scale">
+          <li class="m-ok"><b>12 mm</b><span>A new pad. All of the friction material is still there.</span></li>
+          <li class="m-ok"><b>7 mm</b><span>Half worn and doing its job. There is nothing to do here but keep driving.</span></li>
+          <li class="m-soon"><b>3 mm</b><span>The wear tab reaches the disc. The squeal in the first row of the table above is this, and the car is making it on purpose.</span></li>
+          <li class="m-stop"><b>0 mm</b><span>Steel backing plate against the disc. The disc is being cut while you drive, so the job grows from pads to pads and discs.</span></li>
+        </ul>
+        <p class="mm-ask"><strong>Ask any shop for the millimeter reading, ours included.</strong> A number you can check beats a word like worn, and it tells you whether you are booking today or in four months.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--smoke);">
+  <div class="wrap">
+    <h2>Three things worth knowing</h2>
+    <p class="sub">These are the ones that save people money.</p>
+    <div class="notes">
+      <div class="note">
+        <h3>A pulsing pedal needs a real explanation</h3>
+        <p>Pulsing commonly comes from uneven disc thickness. Rust or debris on the hub face can contribute. Ask whether the disc and hub face will be inspected, cleaned and measured so the cause is addressed, not only the symptom.</p>
+      </div>
+      <div class="note">
+        <h3>Ask to be shown the wheel</h3>
+        <p>Rear drums and rear discs are different jobs at different prices. Plenty of Civics, Corollas and Fits run rear drums. If a quote does not match what is actually on your car, ask the shop to show you the wheel. Trim and market both change the answer, so a quick look beats a chart.</p>
+      </div>
+      <div class="note">
+        <h3>Do not use silence as an all clear</h3>
+        <p>If a squeal goes away but later becomes grinding, book it right away. Brake noise can change as pads wear, so a change in sound is worth checking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="wrap">
+    <h2>Do you even have rear discs</h2>
+    <p class="sub">Worth knowing before you read anyone's quote, ours included. US market cars. Trim changes the answer, so if yours is not listed, or it is an import, ask to be shown the wheel.</p>
+    <table class="discs">
+      <thead><tr><th>Car</th><th>Rear setup</th></tr></thead>
+      <tbody>
+        <tr><td>Civic, 2012 to 2015</td><td><strong>Drums</strong> on LX, HF, Hybrid and Natural Gas. <strong>Discs</strong> on EX, EX-L and Si. Price is not the guide here: the Hybrid costs more than an LX and still has drums.</td></tr>
+        <tr><td>Civic, 2016 and newer</td><td><strong>Discs</strong> on every trim. Honda called four wheel discs a first for the Civic that year.</td></tr>
+        <tr><td>Fit, 2015 to 2020</td><td><strong>Drums</strong> on every US trim, Sport included. Japanese market RS cars came with rear discs, so an import can differ.</td></tr>
+        <tr><td>Corolla, 2014 to 2018</td><td><strong>Drums</strong> on L, LE, LE Eco and XLE. <strong>Discs</strong> on S, SE and XSE.</td></tr>
+        <tr><td>Corolla, 2019</td><td>The sedan follows the 2014 to 2018 split. The new-generation hatchback has <strong>discs</strong> on every trim. Check sedan or hatchback before drawing a conclusion.</td></tr>
+        <tr><td>Corolla, 2020 and newer</td><td><strong>Discs</strong> on every trim, including the base L and Hybrid.</td></tr>
+        <tr><td>Corolla iM, 2017 to 2018</td><td><strong>Discs</strong>, despite not being a sport trim.</td></tr>
+        <tr><td>RAV4</td><td><strong>Drums</strong> 1996 to 2003. <strong>Discs</strong> from 2004 on. Some rear-disc RAV4s still use small parking-brake shoes inside the rotor hat, which does not make them drum-braked cars.</td></tr>
+        <tr><td>Sienna</td><td><strong>Drums</strong> 1998 to 2003. The 2004 to 2007 range can be either, depending on trim, AWD and stability-control equipment, so look at the actual van. <strong>Discs</strong> from 2008 on; rear parking-brake shoes can still sit inside the rotor hat.</td></tr>
+        <tr><td>Tacoma</td><td><strong>Drums</strong> through 2023, every trim including TRD Pro. <strong>Discs</strong> from 2024. One rear drum part number covers 2005 to 2023.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="offer guide-offer">
+      <h2>Bring another shop's quote</h2>
+      <p>If you already have a quote from somewhere else, bring it in. We will put eyes on the car and tell you straight what matches what we see and what does not. If the answer is that you do not need the work yet, that is what we will tell you.</p>
+      <div class="row">
+        <a class="btn-primary" href="tel:+15105650947">Call (510) 565-0947</a>
+        <a class="btn-ghost" href="sms:+15105650947?body=Hi%20Bay%20Motors%2C%20I%20read%20your%20brake%20guide%20and%20I%20have%20a%20question.">Text us</a>
+        <a class="btn-ghost" href="/brake-repair-hayward/">Brake repair in Hayward</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/">BAY<span> MOTORS</span></a>
+        <p>Hayward auto repair that tests before it guesses. Call us and get a straight answer.</p>
+        <a class="footer-phone" href="tel:+15105650947">(510) 565-0947</a>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="/check-engine-light-hayward/">Check Engine Light</a></li>
+          <li><a href="/brake-repair-hayward/">Brake Repair</a></li>
+          <li><a href="/cooling-system-repair-hayward/">Cooling System Repair</a></li>
+          <li><a href="/suspension-steering-repair-hayward/">Suspension &amp; Steering</a></li>
+          <li><a href="/starting-charging-diagnostics-hayward/">Starting &amp; Charging</a></li>
+          <li><a href="/oil-leak-diagnosis-hayward/">Oil Leak Diagnosis</a></li>
+          <li><a href="/oil-change-hayward/">Oil Change</a></li>
+          <li><a href="/transmission-repair-hayward/">Transmission Repair</a></li>
+          <li><a href="/pre-purchase-inspection-hayward/">Pre-Purchase Inspection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Bay Motors</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact &amp; Request a Call</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms &amp; Disclaimer</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Visit</h3>
+        <p>877 Industrial Pkwy W<br>Hayward, CA 94544</p>
+        <p>Monday to Friday: 9:00 AM to 5:00 PM<br>Saturday: 9:00 AM to 5:00 PM</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="cb-call" href="tel:+15105650947">Call Bay Motors</a>
+  <a class="cb-text" href="sms:+15105650947?body=Hi%20Bay%20Motors%2C%20I%20read%20your%20brake%20guide%20and%20I%20have%20a%20question.">Text</a>
+</div>
+
+</body>
+</html>

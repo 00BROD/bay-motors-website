@@ -1,0 +1,13 @@
+{
+  "name": "Bay Motors Shop Floor",
+  "short_name": "Shop Floor",
+  "start_url": "/mechanic/",
+  "scope": "/mechanic/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/mechanic/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/mechanic/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

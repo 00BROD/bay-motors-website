@@ -1,0 +1,51 @@
+# Bay Motors Auto Repair
+
+> Bay Motors Auto Repair is a local auto repair shop in Hayward, California helping drivers with diagnostics, maintenance, brake repair, oil changes, and general auto repair.
+
+Website: https://bay-motors.com/
+Location: 877 Industrial Pkwy W, Hayward, CA 94544
+Phone: (510) 565-0947
+Hours: Monday to Friday 9:00 AM to 5:00 PM, Saturday 9:00 AM to 5:00 PM
+
+## Core pages
+
+- Homepage: https://bay-motors.com/
+- Brake Repair in Hayward: https://bay-motors.com/brake-repair-hayward/
+- Oil Change in Hayward: https://bay-motors.com/oil-change-hayward/
+- Check Engine Light Diagnostics in Hayward: https://bay-motors.com/check-engine-light-hayward/
+- Transmission Repair in Hayward: https://bay-motors.com/transmission-repair-hayward/
+- Pre-Purchase Car Inspection in Hayward: https://bay-motors.com/pre-purchase-inspection-hayward/
+- Honda Repair in Hayward: https://bay-motors.com/honda-repair-hayward/
+- Toyota Repair in Hayward: https://bay-motors.com/toyota-repair-hayward/
+- Ford Repair in Hayward: https://bay-motors.com/ford-repair-hayward/
+- Need a Tow (roadside next steps): https://bay-motors.com/towing/
+- Customer Reviews: https://bay-motors.com/reviews/
+- About the Shop: https://bay-motors.com/about/
+- Contact and Request a Call: https://bay-motors.com/contact/
+
+## Core services
+
+- Auto repair
+- General auto repair
+- Brake repair
+- Oil changes
+- Check engine light diagnostics
+- Scheduled maintenance
+- Suspension and steering concerns
+- Battery service
+- Cooling system and electrical diagnostics
+- Hybrid and EV service
+- Pre-purchase inspections
+- Diesel and work truck repair
+
+## Makes serviced most often
+
+Honda (Accord, Civic, Pilot) and Acura; Toyota (Corolla, Camry, RAV4, Prius) and Lexus; Ford (Explorer, Escape, Edge, F-250, F-550) including diesel work trucks. Bay Motors also services Chevrolet, Nissan, Land Rover, Mercedes-Benz, Kia, Dodge, Subaru, Hyundai, Audi, Mazda and others.
+
+## How Bay Motors works
+
+Bay Motors inspects the problem first, explains what it finds in plain language, and confirms the next step before repair work begins. The shop serves customers in English and Spanish (hablamos español). Estimates, pricing, parts decisions, warranty terms, and repair authorization are confirmed directly by the shop for the specific vehicle.
+
+## Booking
+
+Customers can call or text Bay Motors at (510) 565-0947 to ask about availability and schedule service.
